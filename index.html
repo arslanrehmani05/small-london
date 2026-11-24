@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Small London - Interactive Isometric Map & Guides</title>
+  <meta name="description" content="An interactive miniature London running in your browser: live double-decker buses, black cabs, Thames Clippers, historic pubs, iconic restaurants, and ambient soundscapes.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇬🇧</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Fullscreen Interactive 2.5D Canvas -->
+  <div id="canvas-container">
+    <canvas id="mapCanvas"></canvas>
+  </div>
+
+  <!-- Top Navigation Bar - TfL Inspired -->
+  <header class="tfl-bar">
+    <div class="tfl-roundel" id="brand-home" title="Center London">
+      <div class="roundel-icon"></div>
+      <span class="brand-title">Small London</span>
+      <span class="brand-badge">TfL LIVE</span>
+    </div>
+
+    <nav class="nav-actions">
+      <button type="button" id="btn-search" title="Search spots (/)" aria-label="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span>Search</span>
+        <span class="key-hint">/</span>
+      </button>
+
+      <button type="button" id="btn-places" title="Explore Places & Restaurant Guides">
+        <span>Guides &amp; Places</span>
+      </button>
+
+      <button type="button" id="btn-layers" title="Toggle Transit, Cabs & Weather Layers">
+        <span>Layers</span>
+      </button>
+
+      <button type="button" id="btn-tv" title="Cinematic London Cab TV Tour (T)">
+        <span>📺 Tour</span>
+        <span class="key-hint">T</span>
+      </button>
+
+      <button type="button" id="btn-sound" title="Toggle London Ambient Audio (M)">
+        <span>🔊 Audio</span>
+        <span class="key-hint">M</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Search Modal Drawer -->
+  <div class="tfl-drawer hidden" id="search-drawer">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="search-input" placeholder="Find pubs, restaurants, tube stations, or landmarks…" autocomplete="off" spellcheck="false">
+    </div>
+    <ul class="search-results-list" id="search-results"></ul>
+  </div>
+
+  <!-- Places & Curated Guides Drawer -->
+  <div class="tfl-drawer hidden" id="places-drawer">
+    <div class="places-header">
+      <h2>
+        <span>Curated London Guide</span>
+        <span style="font-size: 12px; font-weight: 500; color: var(--text-muted);">26 Hand-Picked Spots</span>
+      </h2>
+      <div class="category-tabs">
+        <button class="cat-tab active" data-cat="all">All Sights</button>
+        <button class="cat-tab" data-cat="restaurants">Dining &amp; Cafés</button>
+        <button class="cat-tab" data-cat="pubs">Historic Pubs</button>
+        <button class="cat-tab" data-cat="markets">Markets &amp; Street Food</button>
+        <button class="cat-tab" data-cat="afternoon-tea">Afternoon Tea</button>
+        <button class="cat-tab" data-cat="landmarks">Icons &amp; Culture</button>
+      </div>
+    </div>
+
+    <div class="neighborhood-filter">
+      <button class="neigh-pill active" data-neigh="all">All London</button>
+      <button class="neigh-pill" data-neigh="Soho">Soho</button>
+      <button class="neigh-pill" data-neigh="Covent Garden">Covent Garden</button>
+      <button class="neigh-pill" data-neigh="Mayfair">Mayfair</button>
+      <button class="neigh-pill" data-neigh="The City">The City</button>
+      <button class="neigh-pill" data-neigh="Southwark">Southwark / Borough</button>
+      <button class="neigh-pill" data-neigh="Westminster">Westminster</button>
+    </div>
+
+    <div class="places-grid" id="places-grid"></div>
+  </div>
+
+  <!-- Layers Drawer -->
+  <div class="tfl-drawer hidden" id="layers-drawer">
+    <div class="layers-title">City Layers &amp; Transit</div>
+
+    <div class="layer-toggle-row">
+      <span>🚌 Double-Decker Buses</span>
+      <label class="switch"><input type="checkbox" id="layer-transit" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="layer-toggle-row">
+      <span>🚕 London Black Cabs</span>
+      <label class="switch"><input type="checkbox" id="layer-cabs" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="layer-toggle-row">
+      <span>🛥️ Thames Clippers</span>
+      <label class="switch"><input type="checkbox" id="layer-river" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="layer-toggle-row">
+      <span>✈️ Planes Overhead</span>
+      <label class="switch"><input type="checkbox" id="layer-planes" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="layer-toggle-row">
+      <span>🚇 Underground Tube Lines</span>
+      <label class="switch"><input type="checkbox" id="layer-tube"><span class="slider"></span></label>
+    </div>
+
+    <div class="layer-toggle-row">
+      <span>🏷️ Place Labels &amp; Badges</span>
+      <label class="switch"><input type="checkbox" id="layer-labels" checked><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <!-- Detailed Place Inspector Card -->
+  <div id="inspector-card" hidden></div>
+
+  <!-- London Cab TV Tour Bar -->
+  <div id="tv-bar" hidden>
+    <span class="tv-badge">TV TOUR</span>
+    <div class="tv-text">
+      <span class="tv-title" id="tv-title">Touring London…</span>
+      <span class="tv-subtitle" id="tv-subtitle">Discovering London’s finest spots.</span>
+    </div>
+    <div class="tv-controls">
+      <button class="tv-btn" id="tv-prev">◀ Prev</button>
+      <button class="tv-btn" id="tv-next">Next ▶</button>
+      <button class="tv-btn" id="tv-exit">✕ Exit</button>
+    </div>
+  </div>
+
+  <!-- Map HUD Controls (Bottom Right) -->
+  <div class="map-hud">
+    <div class="hud-group">
+      <button class="hud-icon-btn" id="hud-zoom-in" title="Zoom In (+)">+</button>
+      <button class="hud-icon-btn" id="hud-zoom-out" title="Zoom Out (−)">−</button>
+      <button class="hud-icon-btn" id="hud-center" title="Center London">⌖</button>
+    </div>
+    <div class="hud-group">
+      <button class="hud-icon-btn" id="hud-weather" title="Cycle London Weather (Drizzle, Fog, Golden Hour)">⛅</button>
+      <button class="hud-icon-btn" id="hud-theme" title="Toggle Day / Night">🌓</button>
+    </div>
+  </div>
+
+  <!-- Live Status Bar (Bottom Center) -->
+  <div class="london-status-pill">
+    <span class="status-dot"></span>
+    <span id="live-status-text">Big Ben: 11:15 • 9 Double-Deckers &amp; 14 Cabs Active • River Thames: Flowing</span>
+  </div>
+
+  <!-- Mouse Hover Tooltip -->
+  <div class="map-tooltip" id="map-tooltip"></div>
+
+  <!-- Scripts -->
+  <script src="js/map.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/tour.js"></script>
+  <script src="js/places.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+
