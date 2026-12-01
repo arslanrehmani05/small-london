@@ -1,0 +1,264 @@
+{
+  "tubeLines": [
+    {
+      "id": "central",
+      "name": "Central",
+      "color": "#DC241F",
+      "stations": [
+        { "name": "Notting Hill Gate", "lng": -0.1967, "lat": 51.5094 },
+        { "name": "Queensway", "lng": -0.1872, "lat": 51.5107 },
+        { "name": "Lancaster Gate", "lng": -0.1756, "lat": 51.5119 },
+        { "name": "Marble Arch", "lng": -0.1586, "lat": 51.5136 },
+        { "name": "Bond Street", "lng": -0.1494, "lat": 51.5142 },
+        { "name": "Oxford Circus", "lng": -0.1415, "lat": 51.5150 },
+        { "name": "Tottenham Court Rd", "lng": -0.1310, "lat": 51.5165 },
+        { "name": "Holborn", "lng": -0.1200, "lat": 51.5174 },
+        { "name": "Chancery Lane", "lng": -0.1111, "lat": 51.5185 },
+        { "name": "St Paul's", "lng": -0.0973, "lat": 51.5146 },
+        { "name": "Bank", "lng": -0.0886, "lat": 51.5133 },
+        { "name": "Liverpool Street", "lng": -0.0823, "lat": 51.5178 },
+        { "name": "Bethnal Green", "lng": -0.0549, "lat": 51.5270 }
+      ]
+    },
+    {
+      "id": "piccadilly",
+      "name": "Piccadilly",
+      "color": "#003688",
+      "stations": [
+        { "name": "South Kensington", "lng": -0.1738, "lat": 51.4941 },
+        { "name": "Knightsbridge", "lng": -0.1607, "lat": 51.5015 },
+        { "name": "Hyde Park Corner", "lng": -0.1527, "lat": 51.5027 },
+        { "name": "Green Park", "lng": -0.1428, "lat": 51.5067 },
+        { "name": "Piccadilly Circus", "lng": -0.1347, "lat": 51.5098 },
+        { "name": "Leicester Square", "lng": -0.1281, "lat": 51.5113 },
+        { "name": "Covent Garden", "lng": -0.1243, "lat": 51.5129 },
+        { "name": "Holborn", "lng": -0.1200, "lat": 51.5174 },
+        { "name": "Russell Square", "lng": -0.1244, "lat": 51.5230 },
+        { "name": "King's Cross St Pancras", "lng": -0.1238, "lat": 51.5308 }
+      ]
+    },
+    {
+      "id": "jubilee",
+      "name": "Jubilee",
+      "color": "#A0A5A9",
+      "stations": [
+        { "name": "Baker Street", "lng": -0.1571, "lat": 51.5226 },
+        { "name": "Bond Street", "lng": -0.1494, "lat": 51.5142 },
+        { "name": "Green Park", "lng": -0.1428, "lat": 51.5067 },
+        { "name": "Westminster", "lng": -0.1254, "lat": 51.5010 },
+        { "name": "Waterloo", "lng": -0.1143, "lat": 51.5036 },
+        { "name": "Southwark", "lng": -0.1052, "lat": 51.5041 },
+        { "name": "London Bridge", "lng": -0.0865, "lat": 51.5052 },
+        { "name": "Bermondsey", "lng": -0.0637, "lat": 51.4979 },
+        { "name": "Canada Water", "lng": -0.0502, "lat": 51.4982 },
+        { "name": "Canary Wharf", "lng": -0.0209, "lat": 51.5035 }
+      ]
+    },
+    {
+      "id": "elizabeth",
+      "name": "Elizabeth line",
+      "color": "#6950A1",
+      "stations": [
+        { "name": "Paddington", "lng": -0.1759, "lat": 51.5154 },
+        { "name": "Bond Street", "lng": -0.1494, "lat": 51.5142 },
+        { "name": "Tottenham Court Rd", "lng": -0.1310, "lat": 51.5165 },
+        { "name": "Farringdon", "lng": -0.1053, "lat": 51.5203 },
+        { "name": "Liverpool Street", "lng": -0.0823, "lat": 51.5178 },
+        { "name": "Whitechapel", "lng": -0.0612, "lat": 51.5194 },
+        { "name": "Canary Wharf", "lng": -0.0195, "lat": 51.5061 }
+      ]
+    },
+    {
+      "id": "northern",
+      "name": "Northern",
+      "color": "#111111",
+      "stations": [
+        { "name": "Camden Town", "lng": -0.1426, "lat": 51.5392 },
+        { "name": "Euston", "lng": -0.1337, "lat": 51.5282 },
+        { "name": "Tottenham Court Rd", "lng": -0.1310, "lat": 51.5165 },
+        { "name": "Leicester Square", "lng": -0.1281, "lat": 51.5113 },
+        { "name": "Charing Cross", "lng": -0.1247, "lat": 51.5080 },
+        { "name": "Embankment", "lng": -0.1223, "lat": 51.5074 },
+        { "name": "Waterloo", "lng": -0.1143, "lat": 51.5036 },
+        { "name": "Kennington", "lng": -0.1053, "lat": 51.4884 },
+        { "name": "Battersea Power Station", "lng": -0.1422, "lat": 51.4795 }
+      ]
+    },
+    {
+      "id": "victoria",
+      "name": "Victoria",
+      "color": "#0098D4",
+      "stations": [
+        { "name": "Brixton", "lng": -0.1145, "lat": 51.4627 },
+        { "name": "Vauxhall", "lng": -0.1238, "lat": 51.4861 },
+        { "name": "Pimlico", "lng": -0.1334, "lat": 51.4893 },
+        { "name": "Victoria", "lng": -0.1447, "lat": 51.4965 },
+        { "name": "Green Park", "lng": -0.1428, "lat": 51.5067 },
+        { "name": "Oxford Circus", "lng": -0.1415, "lat": 51.5150 },
+        { "name": "Warren Street", "lng": -0.1384, "lat": 51.5247 },
+        { "name": "King's Cross St Pancras", "lng": -0.1238, "lat": 51.5308 }
+      ]
+    },
+    {
+      "id": "district",
+      "name": "District",
+      "color": "#00782A",
+      "stations": [
+        { "name": "South Kensington", "lng": -0.1738, "lat": 51.4941 },
+        { "name": "Sloane Square", "lng": -0.1565, "lat": 51.4924 },
+        { "name": "Victoria", "lng": -0.1447, "lat": 51.4965 },
+        { "name": "St James's Park", "lng": -0.1335, "lat": 51.4994 },
+        { "name": "Westminster", "lng": -0.1254, "lat": 51.5010 },
+        { "name": "Embankment", "lng": -0.1223, "lat": 51.5074 },
+        { "name": "Temple", "lng": -0.1141, "lat": 51.5111 },
+        { "name": "Blackfriars", "lng": -0.1030, "lat": 51.5120 },
+        { "name": "Monument", "lng": -0.0863, "lat": 51.5108 },
+        { "name": "Tower Hill", "lng": -0.0766, "lat": 51.5098 }
+      ]
+    }
+  ],
+  "thamesClipperRoute": [
+    [-0.1480, 51.4835],
+    [-0.1360, 51.4848],
+    [-0.1265, 51.4892],
+    [-0.1235, 51.4970],
+    [-0.1222, 51.5025],
+    [-0.1195, 51.5065],
+    [-0.1135, 51.5095],
+    [-0.1060, 51.5098],
+    [-0.0985, 51.5096],
+    [-0.0915, 51.5082],
+    [-0.0840, 51.5072],
+    [-0.0754, 51.5055],
+    [-0.0645, 51.5048],
+    [-0.0525, 51.5052],
+    [-0.0375, 51.5085],
+    [-0.0295, 51.5055],
+    [-0.0270, 51.4970],
+    [-0.0150, 51.4848],
+    [-0.0080, 51.4838]
+  ],
+  "busRoutes": [
+    {
+      "route": "15",
+      "name": "Trafalgar Sq → Tower Hill (Heritage)",
+      "coords": [
+        [-0.1281, 51.5080],
+        [-0.1235, 51.5094],
+        [-0.1180, 51.5114],
+        [-0.1112, 51.5136],
+        [-0.1045, 51.5141],
+        [-0.0992, 51.5135],
+        [-0.0942, 51.5125],
+        [-0.0865, 51.5106],
+        [-0.0790, 51.5096],
+        [-0.0755, 51.5094]
+      ]
+    },
+    {
+      "route": "11",
+      "name": "Victoria → Westminster → Liverpool St",
+      "coords": [
+        [-0.1445, 51.4966],
+        [-0.1355, 51.4986],
+        [-0.1270, 51.5008],
+        [-0.1262, 51.5042],
+        [-0.1276, 51.5076],
+        [-0.1210, 51.5104],
+        [-0.1115, 51.5136],
+        [-0.0988, 51.5134],
+        [-0.0888, 51.5132],
+        [-0.0820, 51.5174]
+      ]
+    },
+    {
+      "route": "9",
+      "name": "Kensington → Piccadilly → Aldwych",
+      "coords": [
+        [-0.1880, 51.5015],
+        [-0.1720, 51.5016],
+        [-0.1530, 51.5026],
+        [-0.1430, 51.5067],
+        [-0.1348, 51.5098],
+        [-0.1282, 51.5082],
+        [-0.1185, 51.5120]
+      ]
+    },
+    {
+      "route": "24",
+      "name": "Pimlico → Westminster → Soho → Camden",
+      "coords": [
+        [-0.1340, 51.4920],
+        [-0.1272, 51.5008],
+        [-0.1268, 51.5068],
+        [-0.1292, 51.5112],
+        [-0.1310, 51.5165],
+        [-0.1355, 51.5232],
+        [-0.1415, 51.5355]
+      ]
+    },
+    {
+      "route": "381",
+      "name": "Waterloo → South Bank → London Bridge → Bermondsey",
+      "coords": [
+        [-0.1155, 51.5032],
+        [-0.1072, 51.5055],
+        [-0.0982, 51.5052],
+        [-0.0908, 51.5048],
+        [-0.0842, 51.5050],
+        [-0.0762, 51.5025],
+        [-0.0680, 51.4995]
+      ]
+    },
+    {
+      "route": "149",
+      "name": "London Bridge → Bishopsgate → Shoreditch",
+      "coords": [
+        [-0.0878, 51.5042],
+        [-0.0876, 51.5082],
+        [-0.0865, 51.5115],
+        [-0.0825, 51.5155],
+        [-0.0792, 51.5210],
+        [-0.0772, 51.5268]
+      ]
+    },
+    {
+      "route": "12",
+      "name": "Oxford Circus → Whitehall → Westminster Bridge → Elephant",
+      "coords": [
+        [-0.1415, 51.5150],
+        [-0.1380, 51.5118],
+        [-0.1342, 51.5096],
+        [-0.1268, 51.5055],
+        [-0.1245, 51.5010],
+        [-0.1180, 51.5006],
+        [-0.1112, 51.4980],
+        [-0.1005, 51.4945]
+      ]
+    }
+  ],
+  "flightPaths": [
+    {
+      "flight": "BA117",
+      "route": "LHR → JFK (Heathrow Westbound Approach)",
+      "start": [0.02, 51.516],
+      "end": [-0.24, 51.482],
+      "alt": 420
+    },
+    {
+      "flight": "BA8721",
+      "route": "LCY Approach (London City Glide)",
+      "start": [-0.20, 51.502],
+      "end": [0.04, 51.505],
+      "alt": 290
+    },
+    {
+      "flight": "VS003",
+      "route": "Heathrow Final over Thames",
+      "start": [0.01, 51.496],
+      "end": [-0.25, 51.472],
+      "alt": 360
+    }
+  ]
+}
+

@@ -1,127 +1,113 @@
-// Small London - London Cab TV Tour (Cinematic Autopilot Guide)
+// Small London — Cinematic "London TV" Autopilot Tour (works seamlessly in Atlas & 3D modes)
 class LondonTour {
-  constructor(map, placesManager) {
-    this.map = map;
-    this.placesManager = placesManager;
+  constructor(options) {
+    this.onVisit = options.onVisit;
+    this.onStop = options.onStop;
     this.isActive = false;
-    this.currentIndex = 0;
+    this.index = 0;
     this.timer = null;
 
-    // Curated Cinematic Tour Stops
     this.stops = [
       {
         id: 'big-ben-westminster',
-        title: 'Westminster & Big Ben',
-        narrative: 'Welcome to London! The Great Bell of Elizabeth Tower rings out across the Thames as red double-deckers rumble across Westminster Bridge.',
-        duration: 7000,
+        title: 'Elizabeth Tower & Westminster Bridge',
+        narrative: 'Begin beside the Palace of Westminster as Routemaster buses stream across the emerald iron arches of Westminster Bridge.',
+        duration: 7200,
       },
       {
         id: 'london-eye',
         title: 'The London Eye & South Bank',
-        narrative: 'Across the water, the Millennium Wheel turns gracefully above riverside buskers and evening strollers on the South Bank.',
-        duration: 6500,
+        narrative: 'Across the Thames, 32 glass capsules turn quietly above riverside bookstalls and South Bank musicians.',
+        duration: 6800,
       },
       {
         id: 'the-french-house',
         title: 'Soho & The French House',
-        narrative: 'Diving into Soho’s bohemian labyrinth. Charles de Gaulle and Dylan Thomas drank here — half pints of chilled cider only!',
+        narrative: 'Into Soho’s tightly packed Georgian lanes: no music, no screens, and chilled Breton cider poured strictly in half-pints.',
         duration: 7000,
       },
       {
         id: 'dishoom-covent-garden',
-        title: 'Dishoom & Covent Garden',
-        narrative: 'The fragrance of toasted cardamom and 24-hour slow-simmered black daal wafts down Upper St Martin’s Lane.',
-        duration: 6500,
+        title: 'Covent Garden & Dishoom',
+        narrative: 'Toasted cardamom, smoky chargrills, and 24-hour black daal echoing the vanished Irani cafés of 1960s Bombay.',
+        duration: 6800,
       },
       {
         id: 'st-pauls-cathedral',
         title: 'St Paul’s Cathedral',
-        narrative: 'Sir Christopher Wren’s colossal dome towers over the City of London, a timeless symbol of British resilience.',
-        duration: 7000,
+        narrative: 'Sir Christopher Wren’s Portland stone dome rises 111 metres above the City, linked straight to Tate Modern across the Millennium Bridge.',
+        duration: 7200,
       },
       {
         id: 'borough-market',
         title: 'Borough Market & Padella',
-        narrative: 'Trading for over a millennium under Victorian railway arches: bubbling raclette cheese, fresh native oysters, and silk handkerchief pasta.',
-        duration: 7000,
+        narrative: 'A thousand years of London trading beneath Victorian railway arches — molten raclette, native oysters, and silk-rolled pasta.',
+        duration: 7200,
       },
       {
         id: 'the-shard',
         title: 'The Shard',
-        narrative: ' पश्चिमी Europe’s tallest spire rises 72 storeys in glass, reflecting the ever-changing London clouds.',
-        duration: 6500,
+        narrative: 'Western Europe’s tallest glass spire rises 72 storeys above London Bridge, mirroring every shift of the British sky.',
+        duration: 6800,
       },
       {
         id: 'tower-bridge',
-        title: 'Tower Bridge & The River Thames',
-        narrative: 'The definitive silhouette of the capital. Victorian steam bascules lifting high as Thames Clippers cruise beneath.',
+        title: 'Tower Bridge & The Pool of London',
+        narrative: 'Victorian Gothic towers painted Royal Blue, lifting 1,000-tonne bascules as Thames Clippers glide underneath.',
         duration: 7500,
-      }
+      },
     ];
 
-    this.tvBarEl = document.getElementById('tv-bar');
-    this.tvTitleEl = document.getElementById('tv-title');
-    this.tvSubtitleEl = document.getElementById('tv-subtitle');
+    this.barEl = document.getElementById('tv-bar');
+    this.titleEl = document.getElementById('tv-title');
+    this.subtitleEl = document.getElementById('tv-subtitle');
+    this.progressEl = document.getElementById('tv-progress');
   }
 
   start() {
     this.isActive = true;
-    this.currentIndex = 0;
-    if (this.tvBarEl) this.tvBarEl.hidden = false;
-    this.visitCurrentStop();
+    this.index = 0;
+    this.barEl.hidden = false;
+    this.visit();
   }
 
   stop() {
     this.isActive = false;
     clearTimeout(this.timer);
-    if (this.tvBarEl) this.tvBarEl.hidden = true;
+    this.barEl.hidden = true;
+    if (this.onStop) this.onStop();
   }
 
   toggle() {
-    if (this.isActive) {
-      this.stop();
-    } else {
-      this.start();
-    }
+    if (this.isActive) this.stop();
+    else this.start();
     return this.isActive;
   }
 
   next() {
-    this.currentIndex = (this.currentIndex + 1) % this.stops.length;
-    this.visitCurrentStop();
+    this.index = (this.index + 1) % this.stops.length;
+    this.visit();
   }
 
   prev() {
-    this.currentIndex = (this.currentIndex - 1 + this.stops.length) % this.stops.length;
-    this.visitCurrentStop();
+    this.index = (this.index - 1 + this.stops.length) % this.stops.length;
+    this.visit();
   }
 
-  visitCurrentStop() {
+  visit() {
     if (!this.isActive) return;
     clearTimeout(this.timer);
+    const stop = this.stops[this.index];
+    this.titleEl.textContent = stop.title;
+    this.subtitleEl.textContent = stop.narrative;
+    this.progressEl.textContent = `${this.index + 1} / ${this.stops.length}`;
 
-    const stop = this.stops[this.currentIndex];
-    const place = this.placesManager.getPlaceById(stop.id);
-
-    if (place) {
-      this.map.flyTo(place.coord.x, place.coord.y, 1.45);
-      this.map.selectedPlace = place;
-    }
-
-    if (this.tvTitleEl) {
-      this.tvTitleEl.textContent = `${this.currentIndex + 1}/${this.stops.length}: ${stop.title}`;
-    }
-    if (this.tvSubtitleEl) {
-      this.tvSubtitleEl.textContent = stop.narrative;
-    }
+    if (this.onVisit) this.onVisit(stop);
 
     this.timer = setTimeout(() => {
-      if (this.isActive) {
-        this.next();
-      }
+      if (this.isActive) this.next();
     }, stop.duration);
   }
 }
 
 window.LondonTour = LondonTour;
-

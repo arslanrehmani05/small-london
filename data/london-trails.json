@@ -1,0 +1,84 @@
+[
+  {
+    "id": "historic-pub-crawl",
+    "name": "The Fleet Street & River Literary Pub Crawl",
+    "subtitle": "5 centuries of ale, Dickensian alleys & hidden vaults",
+    "duration": "3.5 hours • 3.8 km",
+    "color": "#0019A8",
+    "stops": [
+      "the-lamb-and-flag",
+      "gordons-wine-bar",
+      "ye-olde-cheshire-cheese",
+      "ye-olde-mitre",
+      "the-black-friar",
+      "the-george-inn"
+    ]
+  },
+  {
+    "id": "food-pilgrimage",
+    "name": "Borough to Shoreditch Food Pilgrimage",
+    "subtitle": "Coffee, hand-rolled pasta, 1,000-year markets & wood-fired turbot",
+    "duration": "Half day • 4.2 km",
+    "color": "#DC241F",
+    "stops": [
+      "monmouth-coffee-borough",
+      "borough-market",
+      "padella-borough",
+      "leadenhall-market",
+      "old-spitalfields-market",
+      "brat-shoreditch",
+      "beigel-bake-brick-lane"
+    ]
+  },
+  {
+    "id": "soho-night-loop",
+    "name": "Soho & Covent Garden Dining Loop",
+    "subtitle": "Guinness, charcoal Thai, half-pints & 2am espresso",
+    "duration": "Evening • 1.9 km",
+    "color": "#6950A1",
+    "stops": [
+      "the-devonshire",
+      "kiln-soho",
+      "the-french-house",
+      "barrafina-dean-street",
+      "bar-italia-soho",
+      "dishoom-covent-garden",
+      "rules-maiden-lane"
+    ]
+  },
+  {
+    "id": "thames-architecture",
+    "name": "The Great Thames Architectural Walk",
+    "subtitle": "From Royal Palaces & Big Ben to Wren's Dome, The Shard & Tower Bridge",
+    "duration": "2.5 hours • 5.4 km",
+    "color": "#00782A",
+    "stops": [
+      "buckingham-palace",
+      "big-ben-westminster",
+      "london-eye",
+      "tate-modern",
+      "st-pauls-cathedral",
+      "the-shard",
+      "st-dunstan-in-the-east",
+      "tower-of-london",
+      "tower-bridge"
+    ]
+  },
+  {
+    "id": "mayfair-tea-and-books",
+    "name": "Mayfair Grand Tea & Marylebone Bookshops",
+    "subtitle": "Art Deco salons, Royal Grocers, churches & Edwardian oak galleries",
+    "duration": "3 hours • 3.1 km",
+    "color": "#C8A24A",
+    "stops": [
+      "fortnum-and-mason",
+      "the-wolseley",
+      "the-ritz-london",
+      "claridges-mayfair",
+      "mercato-mayfair",
+      "chiltern-firehouse",
+      "daunt-books-marylebone"
+    ]
+  }
+]
+
